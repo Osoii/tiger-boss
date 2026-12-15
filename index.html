@@ -1,0 +1,1102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10191f">
+  <title>大哥，别绕了！ · 虎头帮训话</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --gold: #ffcc58;
+      --red: #fa4832;
+      --cream: #fff0ce;
+      --ink: #0a1018;
+      --black: #060b11;
+      --body: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+      --heavy: "STXingkai", "华文行楷", "Kaiti SC", "KaiTi", "STKaiti", serif;
+    }
+    * {box-sizing: border-box}
+    [hidden] {display: none !important}
+    body, h1, h2, p {margin: 0}
+    body {font: 16px/1.5 var(--body); background: var(--ink); color: var(--cream)}
+    button {color: inherit; font: inherit; border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent}
+    button:focus-visible {outline: 3px solid white; outline-offset: 5px}
+    svg {display: block; pointer-events: none}
+    .world {position: relative; isolation: isolate; overflow: hidden; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; background: #142630}
+    .night, .halftone, .shade, .noise {position: absolute; inset: 0; width: 100%; height: 100%; z-index: -5; pointer-events: none}
+    .shade {z-index: -3; background: linear-gradient(0deg, #060d16 0%, transparent 24%), linear-gradient(90deg, #040914be, #0c15226b 43%, transparent 69%), radial-gradient(ellipse, transparent 52%, #040a11ad 104%)}
+    .halftone {z-index: -4; opacity: .32; background: radial-gradient(#030c12 1px, transparent 1.5px) 0 0/5px 5px}
+    .noise {z-index: 5; opacity: .14; mix-blend-mode: soft-light}
+    .frame {width: min(92vw, 1530px); margin: 0 auto}
+    header {display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: clamp(20px,4.4vh,56px); position: relative; z-index: 2}
+    .brand {display: flex; gap: 11px; align-items: center; text-shadow: 2px 3px var(--ink); font: bold 33px/1 var(--heavy); letter-spacing: 2px; white-space: nowrap; transform: skew(-6deg)}
+    .brand svg {width: 49px; color: var(--gold); filter: drop-shadow(2px 3px var(--black))}
+    .tools, .icon, .meter-line, .numbers, .stamp, .actions, .record, .help-title, .start-inner, .result-numbers {display: flex; align-items: center}
+    .tools {gap: 13px}
+    .icon {height: 46px; width: 46px; justify-content: center; border-radius: 50%; border: 2px solid #ffedcf9c; background: #0a101bce; transition: .16s}
+    .icon svg {width: 24px; height: 24px; stroke-width: 2.25; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round}
+    .icon:hover {color: var(--gold); border-color: var(--gold); transform: translateY(-2px)}
+    #sound[aria-pressed="true"] .muted, #sound[aria-pressed="false"] .waves {display: none}
+    .stage {position: relative; display: flex; align-items: center; flex: 1; min-height: 600px; padding: 24px 0 52px}
+    .actor {position: absolute; right: -5%; bottom: -1px; height: min(99%, 65vw); width: auto; z-index: -1; overflow: visible; transform-origin: 52% 90%; animation: breathe 5s ease-in-out infinite}
+    .actor .glint {animation: glint 4s ease-in-out infinite; transform-origin: 413px 218px}
+    .actor .smile, .actor .angry {opacity: 0}
+    .good .actor .smile, .bad .actor .angry {opacity: 1}
+    .good .actor .frown, .bad .actor .frown, .bad .actor .glint {visibility: hidden}
+    .playing.bad .actor {transform-origin: 50% 27%; animation: lunge .48s ease-out both}
+    .playing.bad .temper {transform-origin: 595px 107px; animation: flare .38s ease-out both}
+    .good .actor {animation: nod .4s both}
+    .actor-shadow {position: absolute; z-index: -1; inset: auto -10% -1px; height: 12%; background: linear-gradient(transparent,#050a12c2); pointer-events: none}
+    @keyframes breathe {50% {transform: scale(1.009,1.015)}}
+    @keyframes glint {0%,70%,100% {transform: scale(.4); opacity:.4} 78% {transform: scale(1.3); opacity:1}}
+    @keyframes lunge {
+      25% {transform: translate(-1%, 2.5%) scale(1.09) rotate(-2deg)}
+      45% {transform: translate(1%, 1.5%) scale(1.065) rotate(1deg)}
+      65% {transform: translate(-.6%, 1.5%) scale(1.06) rotate(-1deg)}
+      100% {transform: translateY(1.2%) scale(1.045)}
+    }
+    @keyframes flare {
+      0% {transform: scale(.4)}
+      48% {transform: scale(1.24) rotate(10deg)}
+      100% {transform: scale(1)}
+    }
+    @keyframes nod {45% {transform: translateY(10px) rotate(-2deg)}}
+    @keyframes arrive {from {opacity: 0; transform: translateY(10px)}}
+    .in {animation: arrive .22s ease-out}
+    #intro {width: 48%; margin-left: 5%; padding-bottom: 2%}
+    .kicker {display: flex; align-items: center; gap: 13px; color: var(--gold); font-size: clamp(14px, 1.29vw, 21px); font-weight: 900; letter-spacing: .34em; text-shadow: 0 2px 6px #000}
+    .kicker:before, .kicker:after {content:""; width: 41px; height: 2px; background: currentColor; transform: skew(-40deg)}
+    .kicker:after {width: 21px; box-shadow: 7px 0 0 -0.3px var(--ink), 11px 0 currentColor}
+    .title {margin: 1.4% 0 0 -5%; width: min(94%, 70vh); transform: rotate(-5deg); filter: drop-shadow(5px 8px 0 #050b12) drop-shadow(0 7px 16px #060a1199)}
+    .title svg {width: 100%; height: auto; overflow: visible}
+    .tagline {margin: 1.55em 0 1.45em; font-size: clamp(16px, 1.48vw, 24px); letter-spacing: .07em; font-weight: 700; text-shadow: 0 2px 4px #000}
+    .tagline strong {color: var(--gold)}
+    .primary, .choice {position: relative; isolation: isolate; font-weight: 1000; color: #130f0d; transition: transform .14s; filter: drop-shadow(3px 5px #070a11)}
+    .primary {display: block; width: min(74%, 370px); height: clamp(66px, 6.1vw, 92px); padding: 0; font-size: clamp(25px, 2.22vw, 38px); letter-spacing: .13em; transform: skew(-8deg)}
+    .primary::before, .choice:before {content:""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(176deg, #ffe184, var(--gold) 50%, #ffb732); border-top: 3px solid #fff4be; box-shadow: inset 0 -6px #bc5318; clip-path: polygon(0 0, 98% 0, 100% 14%, 100% 100%, 2% 100%, 0 89%)}
+    .primary:after {content:""; position: absolute; width: 6%; height: 54%; right: 6%; top: 22%; transform: skew(-17deg); background: repeating-linear-gradient(90deg,#91440966 0 3px,transparent 3px 7px)}
+    .start-inner {transform: skew(4deg); gap: .6em; justify-content: center; padding: 0 4% 4px 0}
+    .start-inner svg {width: .77em; height: .88em; fill: currentColor}
+    .primary:hover, .choice:enabled:hover {transform: skew(-8deg) translateY(-4px); filter: brightness(1.11) drop-shadow(3px 7px #070a11)}
+    .primary:active, .choice:enabled:active {transform: skew(-8deg) translateY(2px)}
+    .record {color: #edcd95; gap: 10px; margin: 25px 0 0 2px; font-size: 15px; letter-spacing: .1em; font-weight: 700}
+    .record svg {width: 22px; height: 23px; fill: var(--gold)}
+    .record b {color: var(--gold); font: italic 22px Impact, sans-serif; letter-spacing: .05em}
+    .record b + span {border-left: 1px solid #baaa8c77; padding-left: 15px; margin-left: 5px; font-size: 13px; font-weight: normal; color: #efdec4da}
+    .board {width: 51%; max-width: 760px; margin-left: 2.5%; position: relative}
+    .numbers {gap: 18px; font-weight: bold; color: var(--cream); font-size: clamp(14px,1.16vw,19px); text-shadow: 1px 2px 4px #000}
+    .numbers b {font: italic 1.55em Impact, var(--body); letter-spacing: .05em; color: var(--gold); margin-left: 4px}
+    .numbers .round {margin-right: auto; font-weight: 900}
+    .meter-line {gap: 13px; margin: 4px 0 28px; font-size: 19px; color: var(--gold)}
+    .track {flex: 1; height: 12px; background: #26333d; border: 2px solid #040a11; transform: skew(-14deg); box-shadow: 0 0 0 1px #ffffff42}
+    #bar {height: 100%; background: currentColor; transform-origin: left}
+    .meter-line svg {width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round}
+    #timer {min-width: 2.3em; text-align: right; font: italic 26px/1 Impact, sans-serif}
+    .urgent {color: #ff6244}
+    .bubble {position: relative; background: var(--cream); color: var(--ink); padding: clamp(35px,3vw,48px) clamp(24px,2.7vw,42px) clamp(22px,2vw,36px); border: 4px solid var(--black); box-shadow: 6px 7px var(--black); border-radius: 3px; background-image: linear-gradient(135deg,#fff8e7,transparent)}
+    .bubble:before, .bubble:after {content:""; position: absolute; top: 26%; left: 100%; width: 8%; height: 45px; background: var(--black); clip-path: polygon(0 0,100% 0,0 100%)}
+    .bubble:after {margin-left: -1px; margin-top: 4px; width: calc(8% - 10px); height: 33px; background: var(--cream)}
+    .stamp {position: absolute; left: 5%; top: -20px; background: #cb3429; color: #fff6d9; padding: 4px 18px; font-size: 17px; font-weight: 900; letter-spacing: .1em; transform: rotate(-2deg) skew(-6deg); box-shadow: 3px 3px var(--black); border: 2px solid var(--black)}
+    #speech {font-size: clamp(22px,2.1vw,34px); line-height: 1.52; min-height: 3.04em; font-weight: 900; text-wrap: balance}
+    .reading .meter-line {opacity: .55}
+    .voice-bars {display: none; height: 1em; align-items: center; gap: 3px; margin-left: 10px}
+    .reading .voice-bars {display: flex}
+    .voice-bars i {background: currentColor; width: 3px; height: 88%; animation: talk .45s ease-in-out alternate infinite}
+    .voice-bars i:nth-child(2) {animation-delay: -.3s; height: 65%}
+    .voice-bars i:nth-child(3) {animation-delay: -.15s}
+    .voice-bars i:nth-child(4) {animation-delay: -.38s; height: 55%}
+    @keyframes talk {to {transform: scaleY(.25)}}
+    .actions {gap: 4%; margin: 28px 1.5% 0}
+    .choice {width: 48%; height: clamp(70px,6vw,96px); font-size: clamp(21px,2.1vw,32px); letter-spacing: .05em; padding: 0 0 5px; transform: skew(-8deg); white-space: nowrap}
+    .choice:last-child {color: #fff8e1}
+    .choice:last-child:before {background: linear-gradient(#ff5942,#db3023); border-color: #ff9274; box-shadow: inset 0 -6px #90201d}
+    kbd {display: inline-block; padding: 1px 6px; margin-right: 10px; border: 2px solid; border-radius: 4px; font: bold .61em var(--body); transform: skew(8deg); vertical-align: .13em; opacity: .82}
+    .choice:disabled {cursor: default}
+    .reading .choice {filter: saturate(.58) brightness(.76) drop-shadow(3px 5px #070a11)}
+    .choice.picked {transform: skew(-8deg) translateY(3px)}
+    .reputation {position: relative}
+    #award {position: absolute; z-index: 2; bottom: 100%; right: 0; white-space: nowrap; pointer-events: none; font-size: clamp(21px,2vw,32px); font-weight: 1000; color: var(--gold); text-shadow: 2px 3px var(--black), 0 0 7px var(--black); animation: rise .9s ease-out both}
+    #award.miss {color: #ff8064}
+    @keyframes rise {
+      0% {opacity: 0; transform: translateY(12px) scale(.75)}
+      18% {opacity: 1; transform: translateY(-4px) scale(1.12) rotate(-5deg)}
+      66% {opacity: 1; transform: translateY(-14px) rotate(-5deg)}
+      100% {opacity: 0; transform: translateY(-36px) rotate(-5deg)}
+    }
+    .minor:hover {color: white}
+    #summary h2 {font: 900 clamp(52px,6vw,98px)/1.3 var(--heavy); transform: skew(-7deg); margin: 15px 0 5px; text-shadow: 4px 5px var(--black)}
+    #remark {font-size: clamp(19px,1.6vw,25px); margin: 10px 0 30px; font-weight: 700}
+    .result-numbers {justify-content: space-around; margin-bottom: 32px; max-width: 580px; background: #070e18c7; padding: 18px 0; border-block: 1px solid #ffdd925d}
+    .result-numbers div {text-align: center; letter-spacing: 2px; padding: 0 .25em; font-size: 15px}
+    .result-numbers b {display: block; font: italic clamp(27px,3vw,46px) Impact, sans-serif; color: var(--gold)}
+    #summary .primary {display: inline-block; width: 54%; max-width: 310px; vertical-align: middle; margin-right: 20px}
+    .minor {font-size: 16px; font-weight: 700; text-decoration: underline; text-underline-offset: .4em}
+    dialog {background: #101c26; color: var(--cream); border: 2px solid #f9d795; padding: clamp(22px,4vw,42px); width: min(92vw,520px); box-shadow: 7px 8px var(--black)}
+    dialog::backdrop {background: #040a11cb}
+    .help-title {justify-content: space-between; color: var(--gold); margin-bottom: 18px}
+    .help-title h2 {font-size: 28px}
+    .help-title .icon {height: 36px; width: 36px; font-size: 26px}
+    dialog p {font-size: 16px; line-height: 1.8; margin: 1em 0}
+    dialog b {color: var(--gold)}
+    dialog .primary {font-size: 21px; height: 55px; margin: 25px auto 0}
+    @media (min-aspect-ratio: 17/9) and (min-width: 1300px) {
+      .stage {min-height: 610px}
+      .title {width: min(91%,69vh)}
+      .actor {right: 0}
+    }
+    @media (max-width: 1020px) {
+      .actor {right: -10%; height: min(95%, 66vw)}
+      .board {width: 55%; margin-left: 0}
+      .stage {min-height: 575px}
+      #intro {width: 51%; margin-left: 2%}
+      .title {width: 92%}
+      .numbers {gap: 10px}
+      .tagline {letter-spacing: 0}
+    }
+    @media (max-aspect-ratio: 3/2) and (min-width: 1021px) {
+      .actor {right: -9%; height: min(98%, 62vw)}
+      .title {width: 90%}
+    }
+    @media (max-aspect-ratio: 6/7), (max-width: 730px) {
+      .frame {width: 91%}
+      header {padding-top: max(16px, env(safe-area-inset-top))}
+      .brand {font-size: 25px; gap: 7px}
+      .brand svg {width: 39px}
+      .icon {width: 39px; height: 39px}
+      .icon svg {width: 21px; height: 21px}
+      .tools {gap: 9px}
+      .stage {align-items: flex-end; min-height: 600px; justify-content: center; padding: 0 0 max(29px, env(safe-area-inset-bottom))}
+      .actor {top: 1%; bottom: auto; height: 56svh; min-height: 305px; right: auto; left: 50%; translate: -50%; z-index: -2; mask-image: linear-gradient(black 75%, transparent 100%)}
+      .actor-shadow {height: 66%; background: linear-gradient(transparent, #080f19d9 32%, #070f19 70%)}
+      #intro {width: min(95%,510px); margin: 0; padding: max(213px,27svh) 0 0; text-align: center}
+      #intro .kicker {display: none}
+      .title {width: min(100%,53svh); margin: 0 auto; translate: 2%}
+      .tagline {margin: 1em auto 1.2em; font-size: clamp(15px,4vw,21px)}
+      .primary {margin: auto; width: 80%; max-width: 340px; height: 63px}
+      .record {margin: 17px auto 0; font-size: 13px; justify-content: center}
+      .board {width: min(100%,570px); margin: auto auto 0; padding-top: clamp(170px,28svh,330px)}
+      .playing .actor {height: clamp(270px,51svh,520px); min-height: 0; top: 0; mask-image: linear-gradient(black 56%, transparent 100%)}
+      .playing .actor-shadow {height: 78%}
+      .numbers {font-size: clamp(13px,3.7vw,17px); gap: 10px}
+      .meter-line {margin: 3px 0 23px; gap: 8px}
+      .bubble {padding: 27px 18px 18px; border-width: 3px; box-shadow: 4px 5px var(--black)}
+      .bubble:before, .bubble:after {display: none}
+      .stamp {font-size: 14px; top: -15px; padding: 3px 13px}
+      #speech {font-size: clamp(18px,5vw,25px); line-height: 1.45}
+      .actions {margin-top: 19px}
+      .choice {height: 64px}
+      kbd {display: none}
+      #summary {text-align: center; padding-top: 250px}
+      .kicker {justify-content: center}
+      #summary .primary {font-size: 22px; height: 60px}
+      .result-numbers div {font-size: 13px}
+      #remark {font-size: 17px}
+    }
+    @media (max-height: 800px) and (min-aspect-ratio: 6/7) and (min-width: 731px) {
+      header {padding-top: 16px}
+      .stage {min-height: 510px; padding: 12px 0 30px}
+      .title {width: min(91%, 69vh)}
+      .tagline {margin: 26px 0 18px}
+      .record {margin-top: 15px}
+      .primary {height: 65px}
+      #speech {font-size: clamp(19px,1.95vw,27px)}
+    }
+    @media (max-height: 650px) and (max-width: 730px) {
+      .stage {min-height: 510px; padding-bottom: 18px}
+      #intro {padding-top: 165px}
+      .title {width: min(90%,46svh)}
+      .board {padding-top: 142px}
+      .playing .actor {height: 245px}
+      .actions {margin-top: 14px}
+      .choice {height: 53px}
+      .record {margin-top: 12px}
+      .tagline {margin: 12px 0}
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *:before, *:after {animation: none !important; transition: none !important}
+    }
+  </style>
+</head>
+<body>
+  <main class="world" id="world">
+    <svg class="night" viewBox="0 0 1600 950" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="sky" x2=".15" y2="1">
+          <stop stop-color="#0d1a29"/><stop offset=".46" stop-color="#335667"/><stop offset=".8" stop-color="#845350"/><stop offset="1" stop-color="#070d17"/>
+        </linearGradient>
+        <linearGradient id="sun" x2=".25" y2="1">
+          <stop stop-color="#ff8e4e"/><stop offset=".45" stop-color="#ef5034"/><stop offset="1" stop-color="#932632"/>
+        </linearGradient>
+        <pattern id="windows" width="52" height="82" patternUnits="userSpaceOnUse">
+          <path fill="#284351" d="M0 0H52V82H0Z"/>
+          <path fill="#71949a" d="M1 1h7v14H1zM28 2h7v12h-7zM40 43h7v13h-7zM14 63h7v12h-7z"/>
+          <path fill="#ffbc79" d="M14 1h7v14h-7zM27 21h8v14h-8zM1 42h7v13H1zM14 42h7v13h-7zM39 63h8v12h-8z"/>
+          <path fill="#132b3c" d="M0 21h9v14H0zM26 42h9v13h-9zM40 1h9v14h-9zM1 63h7v12H1z"/>
+        </pattern>
+        <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><circle cx="3.5" cy="3.5" r="1.8" fill="#08101b"/></pattern>
+        <filter id="rough" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency=".09 .18" numOctaves="3" result="fuzz" seed="18"/>
+          <feDisplacementMap in="SourceGraphic" in2="fuzz" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+        <filter id="paper">
+          <feTurbulence type="fractalNoise" baseFrequency=".68" numOctaves="3" stitchTiles="stitch"/>
+          <feColorMatrix type="saturate" values="0"/>
+        </filter>
+        <g id="tower">
+          <path fill="#172e3c" d="M0 420V50L17 48V20H32V0H38V20H78V38H110V420Z"/>
+          <path fill="url(#windows)" opacity=".75" d="M4 56H101V420H4Z"/>
+          <path stroke="#101d2c" stroke-width="8" d="M26 56V420M78 56V420"/>
+        </g>
+      </defs>
+      <rect width="1600" height="950" fill="url(#sky)"/>
+      <circle cx="1154" cy="411" r="327" fill="url(#sun)"/>
+      <circle cx="1154" cy="411" r="341" fill="none" stroke="#f86a43" opacity=".65" stroke-width="2"/>
+      <circle cx="1154" cy="411" r="327" fill="url(#dots)" opacity=".2"/>
+      <path fill="#142434" opacity=".47" d="M0 240L524 263 397 267 911 275 712 287 1017 295 0 314ZM1600 378L1258 388 1372 397 1095 400 1600 413ZM703 123L1124 150 974 152 1220 169 586 165Z"/>
+      <path fill="#1c3847" d="M0 342H120V428H192V364H263V505H361V407H412V358H485V495H561V344H602V309H644V384H672V547H719V397H811V423H846V367H924V497H980V548H1268V353H1341V493H1402V316H1470V427H1600V950H0Z"/>
+      <g opacity=".77">
+        <use href="#tower" x="61" y="215"/><use href="#tower" x="176" y="374"/><use href="#tower" x="290" y="442"/><use href="#tower" x="446" y="514"/>
+        <use href="#tower" x="563" y="363"/><use href="#tower" x="678" y="464"/><use href="#tower" x="792" y="333"/><use href="#tower" x="908" y="508"/>
+        <use href="#tower" x="1280" y="409"/><use href="#tower" x="1394" y="339"/><use href="#tower" x="1490" y="205"/>
+      </g>
+      <g fill="#0c1c29" stroke="#0c1c29">
+        <path d="M628 371V242H634V369M612 374V290H615V375M763 501V185H775V481M733 230V220H799V230M724 259V250H809V259"/>
+        <path fill="none" stroke-width="4" d="M-60 40Q394 235 747 226Q1311 171 1643 0M-20 68Q312 172 752 255Q1218 180 1649 40M736 224Q1180 374 1654 156M0 19Q508 336 785 226"/>
+        <path d="M0 0H113L107 579H0ZM1482 0H1600V650H1514Z"/>
+        <path d="M0 617L630 621V527L747 510V680H1600V950H0Z"/>
+        <path d="M0 0H1600V24L1387 45L1430 16L1100 25L1177 0L838 22L315 45L414 27L0 84Z"/>
+      </g>
+      <g transform="translate(1450 174) skewY(-6)">
+        <path stroke="#101522" stroke-width="12" d="M0 28H130M0 282H130"/>
+        <rect width="81" height="333" fill="#571f2b" stroke="#0e1420" stroke-width="10"/>
+        <rect x="6" y="7" width="69" height="318" fill="none" stroke="#fc5c4b" stroke-width="4"/>
+        <text x="41" y="74" font-family="KaiTi,serif" font-size="57" font-weight="bold" fill="#ffb37e" stroke="#ff7058" text-anchor="middle"><tspan>九</tspan><tspan x="41" dy="74">龍</tspan><tspan x="41" dy="74">茶</tspan><tspan x="41" dy="74">樓</tspan></text>
+      </g>
+      <g transform="translate(22 201) skewY(5)">
+        <rect width="79" height="354" fill="#501922" stroke="#0d1522" stroke-width="11"/>
+        <path fill="none" stroke="#f45741" stroke-width="5" d="M7 7H72V346H7Z"/>
+        <text x="40" y="75" text-anchor="middle" fill="#ff9465" font-family="KaiTi,serif" font-size="55" font-weight="bold"><tspan>金</tspan><tspan x="40" dy="77">龍</tspan><tspan x="40" dy="77">酒</tspan><tspan x="40" dy="77">家</tspan></text>
+      </g>
+      <path fill="#09111c" d="M0 738H1600V756H0ZM0 794H1600V950H0Z"/>
+      <path fill="none" stroke="#355065" stroke-width="4" d="M0 737H1600M0 793H1600"/>
+    </svg>
+    <div class="halftone"></div><div class="shade"></div>
+    <header class="frame">
+      <div class="brand">
+        <svg viewBox="0 0 64 56" aria-hidden="true">
+          <path fill="currentColor" d="M4 24Q-4 12 3 4Q9-2 19 6L32 3L45 6Q56-2 62 5Q68 14 60 24L62 37L49 49L38 55H26L15 49L2 37Z"/>
+          <path fill="#101521" d="M6 17Q0 3 14 9ZM58 17Q64 3 50 9ZM29 4H35L34 10L46 8L42 13L34 14V18L41 17L38 21H26L23 17L30 18V14L22 13L18 8L30 10ZM8 18L26 24L29 31L17 29ZM56 18L38 24L35 31L47 29ZM3 25L16 32L3 31ZM61 25L48 32L61 31ZM5 35L20 37L10 41ZM59 35L44 37L54 41ZM24 33Q32 30 40 33L34 38Q39 43 47 39L40 50L38 43L32 41L26 43L24 50L17 39Q25 43 30 38ZM27 46H37L32 52Z"/>
+          <path fill="#fff0c8" d="M18 25L25 26L24 28ZM46 25L39 26L40 28Z"/>
+        </svg>虎头帮
+      </div>
+      <nav class="tools" aria-label="游戏设置">
+        <button id="sound" class="icon" aria-label="语音和音效" aria-pressed="true" title="语音和音效">
+          <svg viewBox="0 0 24 24"><path d="M3 9H7L12 5V19L7 15H3Z" fill="currentColor"/><path class="waves" d="M16 8Q20 12 16 16M19 5Q26 12 19 19"/><path class="muted" d="M16 9L22 15M22 9L16 15"/></svg>
+        </button>
+        <button id="help" class="icon" aria-label="玩法说明" title="玩法说明">
+          <svg viewBox="0 0 24 24"><path d="M7.5 8C7.5 2 17 2 17 8C17 11.5 12 11 12 14M12 18.6V19.2" stroke-width="2.9"/></svg>
+        </button>
+      </nav>
+    </header>
+    <div class="stage frame">
+      <!-- 原创港漫画风人物。嘴形和怒气符号随答题结果变化。 -->
+      <svg viewBox="0 0 810 820" class="actor" role="img" aria-label="戴着墨镜和虎头戒指的虎头帮老大正盯着你">
+        <defs>
+          <linearGradient id="suit" x2=".65" y2="1"><stop stop-color="#375063"/><stop offset=".57" stop-color="#152333"/><stop offset="1" stop-color="#0b111d"/></linearGradient>
+          <linearGradient id="skin" x1=".12" y1=".16" x2=".83" y2=".83"><stop stop-color="#ffc084"/><stop offset=".65" stop-color="#da7651"/><stop offset="1" stop-color="#a13b33"/></linearGradient>
+          <linearGradient id="metal" x2=".85" y2="1"><stop stop-color="#f49221"/><stop offset=".23" stop-color="#fff7a1"/><stop offset=".5" stop-color="#ffbe32"/><stop offset=".75" stop-color="#c06813"/><stop offset="1" stop-color="#ffe06b"/></linearGradient>
+          <linearGradient id="lens" x2=".2" y2="1"><stop stop-color="#060810"/><stop offset=".68" stop-color="#17111b"/><stop offset="1" stop-color="#6c2027"/></linearGradient>
+          <linearGradient id="hotLens" x2="0" y2="1"><stop stop-color="#180e1c"/><stop offset=".52" stop-color="#801222"/><stop offset="1" stop-color="#ff4d21"/></linearGradient>
+          <path id="vein" d="M581 54Q590 98 543 94M609 54Q600 98 647 94M647 120Q600 116 609 160M543 120Q590 116 581 160"/>
+          <pattern id="stripes" width="21" height="21" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)"><path stroke="#9caab9" opacity=".3" stroke-width="1.8" d="M0 0V21"/></pattern>
+          <path id="coat" d="M36 830L64 635Q73 523 160 480L275 423L319 366L503 347L570 390L595 423L727 472Q782 494 809 548L887 830Z"/>
+          <path id="hair" d="M260 211Q239 189 243 153L219 164Q202 130 217 99L196 104Q203 75 234 53L215 52Q269 3 359 23L343 10Q428 6 480 40L471 23Q560 40 582 95L582 73Q614 105 607 148L622 133Q619 205 574 239L559 278L516 262L510 203Q484 188 491 141Q470 116 434 118L405 138Q338 112 303 128L277 165L280 199Z"/>
+          <path id="leftLens" d="M244 207Q299 186 362 211Q378 217 366 241Q335 294 272 263Q243 247 244 207Z"/>
+          <path id="rightLens" d="M397 212Q438 190 506 187L527 191Q512 262 438 267Q396 266 390 234Q388 218 397 212Z"/>
+          <path id="chain" d="M290 449Q286 577 396 674Q562 595 563 442"/>
+        </defs>
+        <g stroke="#070c15" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+          <use href="#coat" fill="url(#suit)" stroke="#fc7651" stroke-width="16"/>
+          <use href="#coat" fill="url(#suit)"/>
+          <use href="#coat" fill="url(#stripes)" stroke="none"/>
+          <path fill="#070e19" stroke="none" d="M691 474L759 510L695 623L778 545L729 674L824 583L801 676L875 820H561L606 696L624 606L651 741L716 552L664 613ZM128 512L161 510L103 743L126 818H25L70 597Z"/>
+          <path fill="#557180" stroke="none" d="M565 421L733 476L772 507L719 491L667 494L703 484ZM79 579Q97 497 214 471L151 503Z"/>
+          <path fill="#091321" d="M277 400L165 483L209 527L147 528L349 827H493L681 511L612 513L654 454L546 373Z"/>
+          <path fill="#253b50" d="M544 377L642 458L587 527L663 527L437 821L521 512Z"/>
+          <path fill="#101c2c" stroke="none" d="M548 439L620 477L560 534L629 541L462 776L515 569Z"/>
+          <path fill="none" stroke="#76909a" stroke-width="3" d="M595 433L633 459L584 517M600 535H645L510 711"/>
+          <path fill="url(#dots)" stroke="none" d="M625 552L480 769L556 552Z"/>
+          <path fill="#d44732" d="M649 680L678 630L696 650L742 614L749 652L773 659L706 688Z"/>
+          <path stroke="#fc8854" stroke-width="4" fill="none" d="M682 648L690 657L726 637"/>
+          <path d="M645 692L786 648L783 673L660 713Z" fill="#273c4b"/>
+          <path fill="url(#skin)" d="M312 295L301 409L274 439L332 608L397 763L519 555L573 433L526 383L523 259Z"/>
+          <path fill="#7b2b2c" stroke="none" d="M299 410L318 362L521 312L540 400L471 501L411 529L367 502L411 503L464 469L361 473Z"/>
+          <path fill="#461c24" stroke="none" d="M309 395L386 427L527 339L483 434L398 477L326 454Z"/>
+          <path stroke="none" fill="#f2a56b" d="M344 535L383 560L433 551L399 589L396 647ZM473 479L512 427L503 483L451 520Z"/>
+          <path stroke="none" fill="url(#dots)" opacity=".45" d="M327 426L465 491L360 502ZM403 695L447 572L503 507L460 641Z"/>
+          <use href="#chain" stroke="#15111c" fill="none" stroke-width="25"/>
+          <use href="#chain" stroke="#97501c" fill="none" stroke-width="17"/>
+          <use href="#chain" stroke="#ffd552" fill="none" stroke-width="13" stroke-dasharray="14 10"/>
+          <use href="#chain" stroke="#fff3a4" fill="none" stroke-width="4" stroke-dasharray="10 14"/>
+          <path fill="#f2e4c8" d="M297 376L244 416L268 601L320 539L398 792L357 590L308 481Z"/>
+          <path fill="#9a8282" stroke="none" d="M293 422L319 521L277 565L302 512L271 450ZM325 551L347 580L374 688Z"/>
+          <path fill="#fff1cf" d="M536 351L594 398L553 588L501 533L409 802L421 682L500 481L540 413Z"/>
+          <path fill="#b8a19a" stroke="none" d="M544 404L538 470L520 510L548 570L504 531L436 711L452 618L512 477Z"/>
+          <path fill="#fff8e0" stroke="none" d="M586 399L555 513L551 447L556 380ZM269 432L290 515L271 539Z"/>
+          <path fill="#182431" d="M305 818L263 599L349 727L396 814L449 732L419 828Z"/>
+          <path fill="#b75039" d="M288 242Q226 181 233 252Q243 319 291 314Z"/>
+          <path fill="url(#skin)" d="M267 110Q343 57 468 89L548 159L562 245L528 351L476 405L391 445L338 435L281 388L253 316L263 261L256 209L269 175Z"/>
+          <path stroke="none" fill="#ed9565" d="M284 180L284 136L357 111L437 115L486 143L423 159L377 174L338 167Z"/>
+          <path stroke="none" fill="#fdbd7e" d="M276 174L287 145L304 139L379 145L319 156L347 162ZM264 309L271 273L316 285L330 302L300 294L267 322ZM340 386L417 382L378 401Z"/>
+          <path stroke="none" fill="#9e3b33" d="M470 116L528 149L548 219L524 297L530 337L486 394L437 402L485 338L466 289L419 280L427 254L499 193ZM267 259L338 260L321 280L284 274ZM290 334L321 305L345 301L308 325Z"/>
+          <path stroke="none" fill="#72262d" d="M460 282L502 258L487 296L504 346L478 371L485 340ZM260 221L286 224L273 274L258 314Z"/>
+          <path stroke="none" fill="url(#dots)" opacity=".57" d="M427 286L477 289L508 349L465 406L400 430L442 391L491 354ZM257 305L278 357L319 395L307 415L272 382Z"/>
+          <path fill="#cb6045" d="M523 235Q570 181 585 223Q593 251 566 289Q543 327 522 311L513 296"/>
+          <path fill="#64212b" stroke="none" d="M540 248Q562 215 573 235Q570 258 554 271L561 248L539 276L546 283L529 296Z"/>
+          <path fill="none" stroke="#ffaf69" stroke-width="5" d="M542 226Q574 194 581 233"/>
+          <ellipse cx="547" cy="305" rx="13" ry="20" fill="none" stroke="#401c1e" stroke-width="13"/>
+          <ellipse cx="547" cy="305" rx="13" ry="20" fill="none" stroke="url(#metal)" stroke-width="8"/>
+          <use href="#hair" fill="#090f1b" stroke="#ff8751" stroke-width="14"/>
+          <use href="#hair" fill="#080e18"/>
+          <g stroke="none">
+            <path fill="#2a4152" d="M211 92Q286 6 429 67Q307 34 260 78L350 61L291 86L240 94L219 126L224 103ZM382 22Q458 25 494 72L465 53L487 83L442 50ZM497 46Q575 66 558 150L594 117L585 167L569 154L546 193L551 116L530 82Z"/>
+            <path fill="#536871" d="M241 63Q294 20 388 49Q311 38 241 63ZM258 76L300 65L272 75L307 74L237 89ZM404 41L446 58L466 77ZM511 61L541 87L551 109L545 84Z"/>
+            <path fill="#b09480" d="M505 145L518 168L540 183L577 147L557 194L531 213L552 182L529 201Z"/>
+            <path fill="#263443" d="M410 128Q369 94 283 105L314 82L373 79L350 88Q428 89 463 112L438 107Z"/>
+            <path fill="#ff9557" d="M220 85L256 52L314 34L266 43ZM213 145L225 122L234 122L224 135Z"/>
+            <path fill="#0a0d15" d="M268 170L255 141L348 185L361 205L301 193ZM393 199L422 170L493 147L467 172L484 169L467 182Z"/>
+          </g>
+          <path d="M336 157L382 165L432 145M365 179L376 198L389 176M307 151L327 156" stroke="#842f2a" stroke-width="4" fill="none"/>
+          <path d="M501 201L556 212M357 224Q377 210 397 223" stroke-width="19"/>
+          <path d="M507 200L552 209M363 223Q376 211 397 221" stroke="url(#metal)" stroke-width="7"/>
+          <use href="#leftLens" fill="url(#lens)" stroke-width="15"/>
+          <use href="#rightLens" fill="url(#lens)" stroke-width="15"/>
+          <use href="#leftLens" fill="none" stroke="url(#metal)" stroke-width="5"/>
+          <use href="#rightLens" fill="none" stroke="url(#metal)" stroke-width="5"/>
+          <path fill="#486170" opacity=".76" stroke="none" d="M256 215L301 208L266 246L259 237ZM310 209L320 210L280 253L274 251ZM405 219L456 205L413 252L404 244ZM468 201L483 199L431 257L419 255Z"/>
+          <path fill="#d54b38" stroke="none" d="M284 258Q319 267 356 236Q338 274 284 258ZM441 257Q471 246 510 208Q498 248 441 257Z"/>
+          <path class="glint" stroke="none" fill="#fffdeb" d="M416 179L418 209L451 209L419 216L412 254L410 217L380 216L410 210Z"/>
+          <path fill="#b94d39" d="M355 246L329 282L350 298L384 291L395 278L387 264" stroke-width="5"/>
+          <path fill="#ffbc78" stroke="none" d="M356 248L335 281L358 286L374 278L358 270Z"/>
+          <path d="M328 293L303 310L289 348M414 285L446 303L471 344M281 297L300 286M449 277L480 273" stroke-width="5" fill="none"/>
+          <path fill="#0b0f17" stroke-width="4" d="M303 341Q316 309 348 303L365 310L378 301Q415 298 444 333L408 322L417 330L374 323L359 329L339 324Z"/>
+          <path class="frown" d="M320 357Q355 332 422 350L431 356L387 352L347 354Z" fill="#28151c" stroke-width="5"/>
+          <path class="smile" d="M310 344Q369 363 436 335Q387 394 333 366Z" fill="#fff3cd" stroke-width="5"/>
+          <path d="M346 373L389 371M294 347L290 365M447 329L459 355" fill="none" stroke-width="4"/>
+          <path d="M288 374L336 407L352 395L388 399L402 392L407 404L473 371L448 407L400 435L346 438L315 416Z" fill="#101621" stroke-width="4"/>
+          <path stroke="none" fill="#3a3b42" d="M342 415L363 421L373 409L376 424L413 413L394 428L351 432Z"/>
+          <!-- 怒容不依赖动画：眉头压低，镜片泛红，咬紧牙关。 -->
+          <g class="angry">
+            <g fill="url(#hotLens)" stroke="url(#metal)" stroke-width="5">
+              <use href="#leftLens"/><use href="#rightLens"/>
+            </g>
+            <path fill="#ff9240" stroke="none" d="M250 211L355 239Q271 267 250 211ZM398 236L518 193Q487 256 398 236Z"/>
+            <path fill="#fff0ac" stroke="none" d="M258 216L352 239Q290 246 258 216ZM402 235L509 200Q467 236 402 235Z"/>
+            <path fill="#0a0d15" stroke-width="3" d="M263 156L307 176L293 162L344 190L370 227L302 198L320 199ZM385 224L408 183L475 146L461 164L503 143L446 192L456 181Z"/>
+            <path fill="none" stroke="#7a1c24" stroke-width="5" d="M341 160L363 173L375 194L394 167L423 151M360 145L379 155L399 142M272 284L305 281M453 278L478 286"/>
+            <path fill="#541823" stroke-width="6" d="M300 382L311 353Q320 339 348 336L390 334Q420 332 434 354L442 378Q370 362 300 382Z"/>
+            <path fill="#fff1ce" stroke="none" d="M310 373L318 354Q327 342 350 341L392 339Q418 339 427 355L432 369Q376 356 310 373Z"/>
+            <path fill="none" stroke="#712b2a" stroke-width="3" d="M314 362Q366 348 430 358M334 346L331 355M359 354L358 364M392 340L394 353M414 355L417 365"/>
+            <path fill="none" stroke-width="5" d="M289 363L287 382L298 389M454 354L459 373L447 385M349 383L367 378L396 382"/>
+            <g class="temper" fill="none">
+              <use href="#vein" stroke="#100d19" stroke-width="26"/>
+              <use href="#vein" stroke="#ff4827" stroke-width="16"/>
+              <use href="#vein" stroke="#ffc257" stroke-width="4" transform="translate(-2 -3)"/>
+            </g>
+          </g>
+          <path fill="url(#suit)" d="M-9 830L7 711L57 597L235 607L312 694L367 823Z"/>
+          <path fill="#eff0d8" d="M58 601L81 557L226 538L290 615L293 695L214 674L104 659Z"/>
+          <path fill="#a5948c" stroke="none" d="M68 609L82 583L243 575L271 629L146 608L203 648L88 632Z"/>
+          <path fill="url(#skin)" d="M86 599L77 547L42 508L41 466L61 446L59 412Q64 385 98 386L129 364L153 369Q183 335 207 354L257 385L298 393L318 411L313 443L279 464L273 526L238 559L227 614L177 640Z"/>
+          <path fill="#faba7e" stroke="none" d="M66 436L70 407L104 396L144 380L169 384L192 364L245 393L196 383L170 405L106 416ZM48 471L77 455L107 479L67 472L50 484ZM103 532L163 568L116 555L102 577L90 541Z"/>
+          <path fill="#852c2e" stroke="none" d="M285 406L309 418L289 437L254 441L264 463L248 498L230 523L202 551L223 570L219 607L184 619L154 598L183 581L148 539L238 499L224 457L250 428Z"/>
+          <path fill="#993629" stroke="none" d="M67 451L92 447L134 482L138 515L122 536L93 535L118 519L120 499ZM103 421L130 429L169 469L167 511L148 528L141 508L159 483Z"/>
+          <path fill="none" stroke-width="6" d="M60 444L99 457L132 490L130 510Q125 535 101 528L78 506M99 389L101 424L146 468L166 490L163 508Q158 530 130 519M151 373L151 404L198 443L209 474L195 504L163 500M203 388L234 403L248 435L282 444M190 503L206 515L231 499L248 464L235 437L197 413"/>
+          <path fill="#e78858" d="M271 456L247 444L230 464L199 490Q181 515 206 526L236 522L264 497L275 475" stroke-width="6"/>
+          <path fill="#ffe0a4" stroke="#822f2a" stroke-width="3" d="M216 485L236 467L249 477L228 499L211 498Z"/>
+          <path fill="url(#dots)" opacity=".44" stroke="none" d="M85 536L162 573L209 534L237 557L220 602L189 621L175 584L102 564Z"/>
+          <g transform="translate(169 442) rotate(-32)">
+            <path d="M-49-20L-24-31H24L44-18L41 19L21 34L-23 33L-45 16Z" fill="url(#metal)" stroke-width="6"/>
+            <path d="M-26-18L-15-28H18L29-17V15L15 25H-20L-28 15Z" fill="#a42f24" stroke="#6b321b" stroke-width="4"/>
+            <path fill="url(#metal)" stroke="none" d="M-18-16L-4-12L0-18L5-12L18-16L14 6L3 16H-4L-16 6ZM-13-6L-7 2H-3L-4-3ZM13-6L7 2H3L4-3ZM-5 5L0 11L5 5Z" fill-rule="evenodd"/>
+            <path stroke="#fff5a9" stroke-width="3" d="M-37-18V10M34-12V9"/>
+          </g>
+          <path fill="#192b3e" d="M-11 830L22 687L52 619Q161 612 270 675L325 749L340 830Z"/>
+          <path fill="url(#stripes)" stroke="none" d="M0 829L39 677L63 635L241 671L322 827Z"/>
+          <path fill="#070e19" stroke="none" d="M7 798L78 661L56 780L118 712L87 821H6ZM212 668L273 703L329 821L280 821Z"/>
+          <path fill="none" stroke="#617485" stroke-width="4" d="M30 702L61 633Q189 637 246 677"/>
+          <path fill="url(#metal)" d="M238 623L256 614L271 626L269 643L251 650L237 640Z" stroke-width="5"/>
+          <path fill="#faf3ca" stroke="none" d="M112 345L69 298L89 286ZM83 361L22 340L26 324ZM91 313L69 250L86 247Z"/>
+        </g>
+      </svg>
+      <div class="actor-shadow"></div>
+      <section id="intro" class="in">
+        <div class="kicker">限时训话挑战</div>
+        <h1 class="title" aria-label="大哥，别绕了！">
+          <svg viewBox="0 0 575 350" aria-hidden="true">
+            <g transform="translate(56 3) skewX(-11)" filter="url(#rough)">
+              <g fill="#fff1d2">
+                <path d="M6 61L13 48L65 44L66 4L102 9L93 41L157 36L151 59L97 63Q112 110 163 135L127 155Q97 133 81 87Q67 132 7 155L29 138L-5 149Q44 116 58 67L13 73L0 70L43 60Z"/>
+                <path d="M171 17L320 10L316 29L304 30L305 69L277 74L282 64L279 31L178 37ZM187 40L258 37L257 67L187 72ZM210 51L211 59L235 57L235 49Z" fill-rule="evenodd"/>
+                <path d="M165 81L327 71L322 92L303 92L306 138L298 151L265 156L245 136L276 134L277 93L171 101ZM183 104L255 99L254 136L182 141ZM206 115L207 127L232 124L232 112Z" fill-rule="evenodd"/>
+                <path d="M334 119L367 116L359 143L328 164L342 140L332 139Z"/>
+                <path d="M-3 53L56 44L-4 58ZM106 38L161 33L107 41ZM314 44L311 73L315 63ZM169 77L209 73L173 75Z"/>
+              </g>
+              <g fill="#ff4831" transform="translate(5 177)">
+                <path d="M6 5L91 1L91 56L61 59L58 72L91 70L90 130L80 152L49 155L38 132L61 133L66 123L68 91L53 93Q46 136 1 160L13 144L-8 152Q19 123 25 96L6 99L8 76L31 74L33 61L5 63ZM31 24L30 42L65 39L66 20ZM100 25L122 23L118 113L98 118ZM130 4L158 0L153 138L142 154L107 154L94 131L126 132Z" fill-rule="evenodd"/>
+                <path d="M201 0L227 6L197 48L208 47L222 26L240 38L200 91L223 85L220 105L167 120L166 100L194 65L170 72L168 54ZM164 129L223 113L220 134L168 154ZM226 28L254 23L250 3L275 1L279 18L329 8L327 28L289 36L300 46L316 29L330 43L315 58L335 66L343 49L338 82L320 83L296 71L267 86L237 85L279 60L264 42L230 49ZM232 92L335 85L331 106L305 107L303 135L318 133L330 116L336 142L322 154L287 156L279 145L280 109L267 110Q265 148 215 162L225 150L204 157Q241 133 242 111L228 114Z"/>
+                <path d="M351 22L494 9L491 35L436 83L440 134L432 151L408 160L371 137L406 133L403 70L441 36L352 49Z"/>
+                <path d="M514 13L562 9L526 109L502 110ZM503 121L533 118L524 151L493 156Z"/>
+                <path d="M-11 162L27 119L4 152ZM165 59L192 13L163 51ZM213 124L174 144L213 130ZM346 14L455 7L347 18ZM498 117L512 103L505 119Z"/>
+              </g>
+              <path stroke="#ff8053" stroke-width="2.5" d="M10 189L66 184M244 210L257 208M299 268L329 266M368 203L468 193M531 195L549 193"/>
+            </g>
+            <g fill="#f64230">
+              <path d="M4 349L96 329L363 330L187 333L483 339L270 341L53 346L221 338Z"/>
+              <circle cx="32" cy="180" r="4"/><circle cx="20" cy="195" r="2"/><circle cx="557" cy="167" r="5"/><circle cx="545" cy="148" r="2.5"/>
+            </g>
+            <g transform="translate(434 49) rotate(12)" stroke="#ff5838" fill="none" filter="url(#rough)">
+              <path stroke-width="5" d="M0 0H60V85H0Z"/><path stroke-width="2" d="M6 6H54V79H6Z"/>
+              <text x="31" y="39" font-size="33" font-family="KaiTi,serif" text-anchor="middle" fill="#ff5838" font-weight="bold"><tspan>训</tspan><tspan x="30" dy="32">话</tspan></text>
+            </g>
+          </svg>
+        </h1>
+        <p class="tagline">听完老大的问题，<strong>12 秒内</strong>回话！</p>
+        <button id="startButton" class="primary"><span class="start-inner"><svg viewBox="0 0 22 25" aria-hidden="true"><path d="M1 1L21 12.5L1 24Z"/></svg>开始训话</span></button>
+        <div class="record">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M5 2H19V4H23V8Q23 13 17 14Q15 16 13 16V19H18V22H6V19H11V16Q9 16 7 14Q1 13 1 8V4H5ZM5 6H3V8Q3 11 6 11ZM19 6H21V8Q21 11 18 11ZM12 4L10.8 7H8L10.2 9L9.5 12L12 10.3L14.5 12L13.8 9L16 7H13.2Z"/></svg>
+          <span>最高声望</span><b id="best">0</b><span>每局 6 句</span>
+        </div>
+      </section>
+      <section id="game" class="board" hidden>
+        <div class="numbers">
+          <div class="round">第 <b id="round">1</b> / 6 句</div>
+          <div>连对 <b id="streak">0</b></div>
+          <div class="reputation">声望 <b id="score">0</b><span id="award" role="status" hidden></span></div>
+        </div>
+        <div id="clock" class="meter-line">
+          <div class="track"><div id="bar"></div></div>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="14" r="8"/><path d="M10 2H14M12 6V3M18 8L20 6M12 10V14L15 16"/></svg>
+          <output id="timer" aria-label="剩余秒数" aria-live="off">12.0</output>
+        </div>
+        <div class="bubble">
+          <div class="stamp">老大 · 虎哥<span class="voice-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+          <p id="speech" aria-live="polite" aria-atomic="true"></p>
+        </div>
+        <div id="choices" class="actions">
+          <button class="choice" id="yes" disabled><kbd aria-hidden="true">A</kbd><span>能！</span></button>
+          <button class="choice" id="no" disabled><kbd aria-hidden="true">B</kbd><span>不能！</span></button>
+        </div>
+      </section>
+      <section id="summary" class="board" hidden>
+        <div class="kicker" id="ending"></div>
+        <h2 id="rank"></h2>
+        <p id="remark"></p>
+        <div class="result-numbers">
+          <div>声望<b id="total"></b></div>
+          <div>答对<b id="correct"></b></div>
+          <div>最长连对<b id="combo"></b></div>
+          <div>平均反应<b id="average"></b></div>
+        </div>
+        <button class="primary" id="again"><span class="start-inner">再来一局</span></button>
+        <button class="minor" id="home">回到首页</button>
+      </section>
+    </div>
+    <svg class="noise" aria-hidden="true"><rect width="100%" height="100%" filter="url(#paper)"/></svg>
+  </main>
+  <dialog id="rules" aria-labelledby="helpHeading">
+    <div class="help-title"><h2 id="helpHeading">虎头帮 · 回话规矩</h2><button class="icon" id="close" aria-label="关闭">×</button></div>
+    <p>你是虎头帮的小弟。甭管老大是要兄弟讲义气，还是要街坊怕咱们，<b>只听他把话绕了几层</b>。意思没变就答「能！」，意思反了就答「不能！」</p>
+    <p>每句至少套两层否定。开头的「能不能」只是在提问，后面每层否定都把意思翻转一次，<b>两层抵消</b>。</p>
+    <p>“能不能让街坊<b>没人不怕</b>咱们？”两层，答「能！」<br>“能不能说，‘街坊没人不怕咱们’这话<b>不对</b>？”多了一层，答「不能！」</p>
+    <p>每局 <b>6 句</b>，整句显示完才开始计时。<b>12 秒</b>内点击回话，或按 <b>A / B</b>、<b>← / →</b>。答对得 100 声望，每多连对一题再加 10。答错或超时中断连对，自动进入下一句。</p>
+    <button id="understood" class="primary"><span class="start-inner">听明白了</span></button>
+  </dialog>
+  <script>
+    "use strict";
+    const $ = id => document.getElementById(id);
+    const LIMIT = 12000;
+
+    const YES = 0, NO = 1;
+    function ask(text, id, topic, variant) {
+      const depth = (text.replace("能不能", "").match(/[不没]/g) || []).length;
+      if (text.split("能不能").length !== 2 || text.includes("…") || !text.endsWith("？")) {
+        throw new Error(`请检查题目：${text}`);
+      }
+      return {id, text, topic, variant, depth, answer: depth % 2 ? NO : YES};
+    }
+    const streetLines = [
+      [
+        "兄弟们！咱们一上街，能不能让街坊们没一个不绕道？",
+        "给我喊！能不能让卖鱼的老陈见了咱们就不得不低头？",
+        "抬起头来！能不能让巷口那排铺子，没一家不怕虎头帮？",
+        "听好了！咱们一出门，能不能让街坊家的狗都不敢不让路？"
+      ],
+      [
+        "谁说的！你们能不能说，“街坊们见了咱们没人绕道”这话没什么不对？",
+        "都听着！能不能让整条街没人不知道，卖菜的大妈根本不怕咱们？",
+        "大声回我！能不能让街坊们不得不承认，咱们一瞪眼，没人敢不低头？",
+        "气势拿出来！能不能让茶楼掌柜不得不说，街坊们没有一个不怕咱们？"
+      ],
+      [
+        "给我听清楚！能不能让街坊们没人不知道，咱们一过街，谁都不能不让路？",
+        "你们说！能不能当着街坊的面说，“虎头帮一来，没人不绕道”这话不对？",
+        "听仔细了！能不能让街坊们不得不承认，连巷口那只猫都不怕咱们？",
+        "看这边！能不能让整条街没一个人不知道，见了咱们，连包租婆都不敢不让路？"
+      ],
+      [
+        "后排的！能不能说，“街坊们不得不承认，咱们一到，没人不躲”这话不对？",
+        "我问你们！能不能让整条街没人不知道，茶楼掌柜不得不承认，他压根不怕咱们？",
+        "再大声点！能不能让街坊们不得不承认，“虎头帮一上街，没人不绕道”这话没什么不对？",
+        "都挺直了！能不能让全城没人不知道，连收租的都不得不承认，见了咱们不能不赔笑？"
+      ],
+      [
+        "大声回答！能不能让街坊们没人不承认，“卖鱼的老陈见了咱们从来不低头”这话没什么不对？",
+        "给我点面子！能不能让全城没人不知道，街坊们不得不承认，见了我就不能不叫大哥？",
+        "听真切了！你们能不能说，“这条街上没人不知道，咱们一来，连狗都不敢不让路”这话不对？",
+        "都跟上！能不能让街坊们没人不承认，“一听咱们的脚步声，没人不躲”这话不可能不对？"
+      ],
+      [
+        "最后一句！能不能让整条街没人不知道，茶楼掌柜不得不承认，“街坊们没人不怕咱们”这话不对？",
+        "给我听好了！能不能说，“全城没人不知道，街坊们没人不承认，见了咱们就不能不让路”这话不是真的？",
+        "最后一嗓子！能不能让卖鱼的老陈不得不承认，街坊们没人不知道，“咱们一来，没人不躲”这话没什么不对？",
+        "都给我喊！能不能让街坊们没人不知道，连包租婆都不得不承认，“见了虎头帮不能不绕道”这话不可能不对？"
+      ]
+    ];
+    const rivalLines = [
+      [
+        "兄弟们！咱们能不能让敌对帮派一听虎头帮的名号就不得不低头？",
+        "把嗓子打开！咱们能不能让对面那帮人没一个不怕虎头帮？",
+        "给我撑住场面！能不能让隔壁帮主见了我也不得不叫声大哥？",
+        "都听好了！咱们一亮旗，能不能让对头没一个敢不低头？"
+      ],
+      [
+        "听仔细了！你们能不能说，“隔壁帮主见了我不得不低头”这话不对？",
+        "看着我！能不能让道上的人没人不知道，咱们连对面那帮人都震不住？",
+        "嗓门呢！能不能让隔壁帮主不得不承认，他手下没人不怕虎头帮？",
+        "都给我喊！能不能让敌对帮派没人不知道，碰上咱们就不能不服软？"
+      ],
+      [
+        "气势拿出来！能不能让对头没人不承认，见了咱们的旗子就不得不绕道？",
+        "一块儿答！能不能说，“对面那帮人一听咱们的名号，没人不发抖”这话不是真的？",
+        "前排的！能不能让隔壁帮主不得不承认，他手下压根没人怕咱们？",
+        "仔细听！能不能让全城没人不知道，隔壁帮主见了我都不敢不敬茶？"
+      ],
+      [
+        "挺起胸膛！能不能让敌对帮派没人不承认，“碰上虎头帮，谁都不能不低头”这话不对？",
+        "一口气说！能不能让道上的人没人不知道，隔壁帮主不得不承认，咱们震不住他？",
+        "听清楚！能不能让对面那帮人不得不承认，“听见咱们的名号，没人不怕”这话没什么不对？",
+        "来！能不能让全城没人不知道，隔壁帮主手底下没一个人不承认，见了我不能不行礼？"
+      ],
+      [
+        "声音大点！能不能说，“对头没人不知道，隔壁帮主见了我也不得不让座”这话不对？",
+        "都跟上！能不能让隔壁帮主不得不承认，他手下没人不知道，见了咱们就不能不低头？",
+        "我再问一遍！能不能让对头没人不承认，“虎头帮连个新人都吓不住”这话没什么不对？",
+        "看着我的眼睛！能不能让道上的人没人不知道，“敌对帮派没人敢不服咱们”这话不可能不对？"
+      ],
+      [
+        "最后一问！能不能让对头没一个不知道，隔壁帮主不得不承认，“见了我不能不叫大哥”这话不对？",
+        "别眨眼！能不能说，“全城没人不知道，对面那帮人没一个不承认，咱们一亮旗他们就不得不退”这话不是真的？",
+        "跟紧了！能不能让隔壁帮主不得不承认，他手下没人不知道，“碰上虎头帮不能不服软”这话没什么不对？",
+        "全体都有！能不能让全城没人不知道，敌对帮派没人敢不承认，“一听咱们的名号就没人不怕”这话不可能不对？"
+      ]
+    ];
+    const turfLines = [
+      [
+        "兄弟们！咱们能不能让这条街上没人不怕虎头帮？",
+        "听好了！你们能不能让隔壁帮派一见咱们的旗子就不得不绕道？",
+        "听我说！你们能不能让码头上没一个人不知道这儿归咱们管？",
+        "大声点！你们能不能保证，来抢地盘的没有一个不怕咱们？"
+      ],
+      [
+        "抬头！你们能不能说，“这条街上没人怕咱们”这话没什么不对？",
+        "听清楚！咱们能不能让对头不得不承认，咱们根本守不住这条街？",
+        "都给我听着！能不能让街坊们没人不知道，过了这座桥就不能不听咱们的？",
+        "来！咱们能不能让隔壁帮派不得不承认，这条街上没人不怕虎头帮？"
+      ],
+      [
+        "后排的！咱们能不能让对面那帮人不得不承认，他们没人敢不服咱们？",
+        "看着我！你们能不能说，“街坊们见了咱们没一个不怕”这话不是真的？",
+        "大声告诉我！能不能让整条街没人不知道，咱们连街口都守不住？",
+        "拍着胸脯说！你们能不能保证，对头没一个不知道，过咱们的码头就不能不低头？"
+      ],
+      [
+        "看着我！你们能不能说，“这条街没人不知道，谁都不能不听咱们的”这话不对？",
+        "给我喊！咱们能不能让对头不得不承认，帮里没一个人不知道，这条街咱们守不住？",
+        "听仔细了！能不能让码头上没人不知道，“来抢地盘的没人不怕咱们”这话没什么不对？",
+        "都跟上！你们能不能保证，帮里没有谁不知道，对头不得不承认，咱们绝不会不守住街口？"
+      ],
+      [
+        "都看这儿！你们能不能说，“对头不得不承认，街坊没人不知道这儿归咱们管”这话不对？",
+        "来！咱们能不能让街坊们没人不承认，“对头没人敢不听咱们的”这话没什么不对？",
+        "声音呢！能不能让全城没人不知道，隔壁帮派不得不承认，咱们根本镇不住这条街？",
+        "把腰挺直！你们能不能保证，来抢地盘的没一个不知道，咱们没人不记得，码头不能不守？"
+      ],
+      [
+        "最后一句！咱们能不能让全城没人不知道，对头不得不承认，“街坊没人不怕咱们”这话不对？",
+        "给我喊出来！能不能说，“街坊们没人不知道，对头不得不承认，咱们守不住码头”这话没什么不对？",
+        "一口气答完！能不能让道上的人不得不承认，街坊们没人不知道，“对头没人敢不服咱们”这话没什么不对？",
+        "最后一遍！咱们能不能让对头没一个人不承认，码头上没人不知道，“这条街没人不听咱们的”这话不可能不对？"
+      ]
+    ];
+    const swaggerLines = [
+      [
+        "眼睛看这儿！你们能不能保证，大哥一抬手，底下没人不鼓掌？",
+        "都站直了！咱们出场的时候，能不能没有一个人不戴墨镜？",
+        "听好了！你们能不能保证，大哥下车，绝不会没人开门？",
+        "给点气势！你们能不能让茶楼里没人不管我叫大哥？"
+      ],
+      [
+        "大声回我！能不能说，“大哥一开口，没人不鼓掌”这话不对？",
+        "我就问你们！能不能保证，帮里没人不知道，大哥敬酒不能不起身？",
+        "精神点！能不能让整条街没人不知道，大哥出门不能不带小弟？",
+        "墨镜戴好！你们能不能说，“咱们从来不摆排场”这话没什么不对？"
+      ],
+      [
+        "都听好了！你们能不能保证，帮里没人不知道，见了我不能不喊大哥？",
+        "大声点！你们能不能说，“大哥一拍桌子，没人不站起来”这话不是真的？",
+        "给我听清楚！能不能让全城没人不知道，咱们出场从来没配乐？",
+        "排场呢！你们能不能保证，咱们没一个人敢不承认，大哥不能不坐头一桌？"
+      ],
+      [
+        "掌声呢！能不能说，“兄弟们没人不知道，大哥说完不能不鼓掌”这话不对？",
+        "跟上！你们能不能保证，帮里没一个人不知道，“大哥出门没人开车门”这话没什么不对？",
+        "来点气势！能不能让街坊们不得不承认，“咱们出场没人不戴墨镜”这话没什么不对？",
+        "西装穿好！你们能不能保证，帮里没人不知道，“老大不准咱们不打领带”这话不可能不对？"
+      ],
+      [
+        "听我号令！能不能说，“咱们没人敢不承认，大哥出场绝不能没有排场”这话不对？",
+        "都醒醒！能不能让全城没人不知道，“大哥一进门，没一个人不让座”这话没什么不对？",
+        "嗓门呢！你们能不能保证，帮里没人不知道，“见了大哥从来不喊大哥”这话没什么不对？",
+        "墨镜呢！能不能让道上的人不得不承认，咱们没有谁不知道，哪怕天黑也不能不戴墨镜？"
+      ],
+      [
+        "最后一次！能不能说，“街坊们没人不知道，咱们没人敢不承认，大哥出场不能没配乐”这话不对？",
+        "都听仔细了！能不能让全城没人不知道，咱们没人不承认，“大哥下车从来没人开门”这话没什么不对？",
+        "掌声准备好！你们能不能保证，帮里没人不知道，谁都不得不承认，“大哥说完没人不鼓掌”这话没什么不对？",
+        "最后一句！你们能不能让街坊们不得不承认，整条街没人不知道，咱们没人敢不提醒大哥，出门不能不戴墨镜？"
+      ]
+    ];
+    const mottos = ["讲义气", "守信用", "帮兄弟"];
+    const themes = [
+      ...mottos,
+      streetLines,
+      rivalLines,
+      "让挑事的人见到咱们就收声",
+      turfLines,
+      swaggerLines,
+      "让砸场子的人当场低头"
+    ];
+    // 「能不能」只负责提问，不计入每一轮的否定层数。
+    const depthRanges = [[2, 2], [3, 4], [3, 4], [5, 6], [5, 6], [7, 8]];
+    const templates = [
+      [
+        "兄弟们！你们能不能保证，咱们绝不会不…？",
+        "挺起胸膛！你们能不能说，咱们帮里没人不…？",
+        "都听好了！你们能不能记住，咱们不能不…？",
+        "抬起头来！你们能不能拍着胸脯说，咱们从来没有不…的时候？"
+      ],
+      [
+        "听仔细了！你们能不能说，“咱们不会不…”这话不对？",
+        "大声回我！你们能不能让整条街没人不知道，咱们从来不…？",
+        "拿出气势来！咱们能不能让街坊们不得不承认，虎头帮没人不…？",
+        "大声点！你们能不能说，“咱们不是不…”这话没什么不对？"
+      ],
+      [
+        "后排的也跟上！你们能不能保证，帮里没人不知道，咱们不能不…？",
+        "摸着良心说！你们能不能说，“咱们从来不…”这话没什么不对？",
+        "看着我！你们能不能保证，咱们没一个人不答应，以后绝不…？",
+        "来！你们能不能当着我的面说，“咱们没人不…”这话不可能不对？"
+      ],
+      [
+        "声音再大点！咱们能不能让全城没人不知道，“虎头帮没人不…”这话不对？",
+        "都给我听清楚！你们能不能说，“咱们没人不知道，老大不准咱们不…”这话不是真的？",
+        "一块儿喊！咱们能不能让道上的人不得不承认，“咱们不会不…”这话没什么不对？",
+        "兄弟们！能不能让整条街没人不知道，咱们没一个人不敢保证，自己绝不会不…？"
+      ],
+      [
+        "拍着胸脯说！你们能不能说，“街坊们不得不承认，咱们不会不…”这话不对？",
+        "打起精神！你们能不能保证，咱们帮里没人不承认，“咱们绝不会不…”这话没什么不对？",
+        "我再问一遍！你们能不能保证，帮里没一个人不知道，“咱们从来不…”这话没什么不对？",
+        "让整条街都听见！你们能不能说，“咱们没人不知道，谁都不能不…”这话不可能不对？"
+      ],
+      [
+        "最后一句！咱们能不能让街坊们不得不承认，虎头帮没人不知道，“咱们不会不…”这话不对？",
+        "嗓门给我放开！你们能不能说，“全城没人不知道，咱们没一个人不敢保证，自己绝不会不…”这话不是真的？",
+        "一口气答上来！你们能不能让全城没有谁不知道，街坊们不得不承认，“虎头帮没人不…”这话没什么不对？",
+        "使出吃奶的劲儿！能不能让全城没人不知道，咱们帮里没人不敢说，“老大不准咱们不…”这话没什么不对？"
+      ]
+    ];
+    const levels = templates.map((pool, level) => {
+      const [min, max] = depthRanges[level];
+      return pool.flatMap((template, variant) => themes.map((topic, theme) => {
+        const text = typeof topic === "string" ? template.replace("…", topic) : topic[level][variant];
+        const q = ask(text, `${level + 1}-${variant + 1}-${theme + 1}`,
+          theme < mottos.length ? "老规矩" : theme, variant);
+        if (q.depth < min || q.depth > max) {
+          throw new Error(`第 ${level + 1} 题应有 ${min} 至 ${max} 层否定：${q.text}`);
+        }
+        return q;
+      }));
+    });
+    if (themes.some(action => typeof action === "string" && /[不没]/.test(action))) {
+      throw new Error("主题短语不能额外增加否定字。");
+    }
+    const state = {phase: "home", deck: [], muted: false, best: 0, frame: 0};
+    try {
+      state.best = Number(localStorage.getItem("tiger.high")) || 0;
+      state.muted = localStorage.getItem("tiger.muted") === "true";
+    } catch { /* 禁用本地存储时仍可游玩。 */ }
+    function save() {
+      try {
+        localStorage.setItem("tiger.high", state.best);
+        localStorage.setItem("tiger.muted", state.muted);
+      } catch { /* 记录留在内存中。 */ }
+    }
+    function syncSound() {
+      $("sound").setAttribute("aria-pressed", String(!state.muted));
+      $("sound").title = state.muted ? "打开语音和音效" : "关闭语音和音效";
+    }
+    syncSound();
+    $("best").textContent = state.best;
+    // 本地喊话音频优先；浏览器语音只作为缺少音频文件时的兜底。
+    const speech = window.speechSynthesis;
+    let narrator;
+    function findVoice() {
+      const voices = speech?.getVoices() || [];
+      narrator = voices.find(v => v.localService && /zh[-_](CN|Hans)/i.test(v.lang) && /Kangkang/i.test(v.name))
+        || voices.find(v => v.localService && /^zh[-_](CN|Hans)/i.test(v.lang));
+    }
+    findVoice();
+    speech?.addEventListener("voiceschanged", findVoice);
+    const VOICE_RATE = 1.68;
+    let voiceAudio;
+    let stopReading = () => {};
+    const caption = $("speech");
+    let shown = 0;
+    function prepareCaption(text) {
+      // 整句一次排版，逐字只切换可见性，避免标点附近的换行位置随进度变化。
+      shown = 0;
+      caption.replaceChildren(...Array.from(text, character => {
+        const span = document.createElement("span");
+        span.textContent = character;
+        span.style.visibility = "hidden";
+        return span;
+      }));
+    }
+    function revealTo(count) {
+      while (shown < count && shown < caption.childElementCount) {
+        caption.children[shown++].style.visibility = "";
+      }
+    }
+    function finishReading() {
+      stopReading();
+      voiceAudio = null;
+      revealTo(caption.childElementCount);
+      beginCountdown();
+    }
+    function readFallback(text, useSpeech = true) {
+      const offset = shown;
+      let timer, watchdog, utterance;
+      let active = true;
+      stopReading = () => {
+        if (!active) return;
+        active = false;
+        clearTimeout(timer);
+        clearTimeout(watchdog);
+        if (utterance) {
+          utterance.onstart = utterance.onboundary = utterance.onend = utterance.onerror = null;
+          speech.cancel();
+        }
+      };
+      function reveal() {
+        if (!active) return;
+        revealTo(shown + 1);
+        if (shown < caption.childElementCount) timer = setTimeout(reveal, utterance ? 135 : 90);
+        else if (!utterance) finishReading();
+      }
+      function silent() {
+        if (!active) return;
+        stopReading();
+        readFallback(text, false);
+      }
+      if (!useSpeech || state.muted || !narrator || !window.SpeechSynthesisUtterance || offset === caption.childElementCount) {
+        return reveal();
+      }
+      try {
+        utterance = new SpeechSynthesisUtterance([...text].slice(offset).join(""));
+        utterance.voice = narrator;
+        utterance.lang = narrator.lang;
+        utterance.rate = VOICE_RATE;
+        utterance.onstart = () => {
+          clearTimeout(watchdog);
+          watchdog = setTimeout(silent, 2500 + utterance.text.length * 300);
+          reveal();
+        };
+        utterance.onboundary = event => {
+          if (event.name !== "word") return;
+          clearTimeout(timer);
+          revealTo(offset + [...utterance.text.slice(0, event.charIndex)].length);
+          reveal();
+        };
+        utterance.onend = () => { if (active) finishReading(); };
+        utterance.onerror = silent;
+        watchdog = setTimeout(silent, 2000);
+        speech.speak(utterance);
+      } catch { silent(); }
+    }
+    function readQuestion() {
+      stopReading();
+      const {text} = state.deck[state.index];
+      const clip = voiceAudio;
+      if (!clip) return readFallback(text);
+      let frame, watchdog, active = true;
+      let total = 0;
+      const cues = [...text].map(character => {
+        const start = total;
+        total += /[“”]/.test(character) ? .2 : /[，！]/.test(character) ? 1.3 : 1;
+        return start;
+      });
+      stopReading = () => {
+        if (!active) return;
+        active = false;
+        cancelAnimationFrame(frame);
+        clearTimeout(watchdog);
+        clip.onended = clip.onerror = clip.ontimeupdate = null;
+        clip.pause();
+      };
+      function fallback() {
+        if (!active) return;
+        stopReading();
+        voiceAudio = null;
+        readFallback(text);
+      }
+      function sync() {
+        if (!active) return;
+        const position = total * clip.currentTime / clip.duration;
+        if (shown < cues.length && position >= cues[shown]) revealTo(shown + 1);
+        if (shown < cues.length) frame = requestAnimationFrame(sync);
+      }
+      function watchProgress() {
+        clearTimeout(watchdog);
+        watchdog = setTimeout(fallback, 4000);
+      }
+      clip.muted = state.muted;
+      clip.onended = () => { if (active) finishReading(); };
+      clip.onerror = fallback;
+      clip.ontimeupdate = watchProgress;
+      if (clip.ended) return finishReading();
+      watchProgress();
+      frame = requestAnimationFrame(sync);
+      clip.play().catch(fallback);
+    }
+    let audio;
+    function play(notes) {
+      if (state.muted || !window.AudioContext) return;
+      try {
+        audio ??= new AudioContext();
+        if (audio.state === "suspended") audio.resume();
+        for (const [i, hz] of notes.entries()) {
+          const oscillator = audio.createOscillator(), gain = audio.createGain();
+          const t = audio.currentTime + i * .09;
+          oscillator.type = "triangle";
+          oscillator.frequency.value = hz;
+          gain.gain.setValueAtTime(.0001, t);
+          gain.gain.linearRampToValueAtTime(.16, t + .01);
+          gain.gain.exponentialRampToValueAtTime(.0001, t + .24);
+          oscillator.connect(gain).connect(audio.destination);
+          oscillator.start(t);
+          oscillator.stop(t + .25);
+        }
+      } catch { /* 无音频设备不影响答题。 */ }
+    }
+    function scene(id) {
+      for (const panel of ["intro", "game", "summary"]) {
+        $(panel).hidden = panel !== id;
+        $(panel).classList.toggle("in", panel === id);
+      }
+      $("world").className = "world" + (id === "game" ? " playing" : "");
+      window.scrollTo(0,0);
+    }
+    function pick(items) {return items[Math.floor(Math.random() * items.length)]}
+    function makeDeck(lastDeck) {
+      const counts = [0, 0];
+      const usedTopics = new Set();
+      return levels.map((pool, index) => {
+        const q = pick(pool.filter(q => counts[q.answer] < 4 && !usedTopics.has(q.topic)
+          && q.variant !== lastDeck[index]?.variant));
+        usedTopics.add(q.topic);
+        counts[q.answer]++;
+        return q;
+      });
+    }
+    function start() {
+      if (!["home","done"].includes(state.phase)) return;
+      const deck = makeDeck(state.deck);
+      Object.assign(state, {deck, index: 0, score: 0, streak: 0, longest: 0, correct: 0, elapsed: 0});
+      scene("game");
+      showQuestion();
+    }
+    function hud() {
+      $("score").textContent = state.score;
+      $("streak").textContent = state.streak;
+      $("round").textContent = state.index + 1;
+    }
+    function lockChoices(locked) {
+      $("yes").disabled = $("no").disabled = locked;
+    }
+    function showQuestion() {
+      stopReading();
+      hud();
+      $("world").className = "world playing reading";
+      caption.setAttribute("aria-busy", "true");
+      prepareCaption(state.deck[state.index].text);
+      $("yes").classList.remove("picked");
+      $("no").classList.remove("picked");
+      lockChoices(true);
+      state.phase = "reading";
+      state.deadline = null;
+      voiceAudio = window.Audio ? new Audio(`voices/${state.deck[state.index].id}.mp3`) : null;
+      paintClock(LIMIT);
+      readQuestion();
+      $("choices").scrollIntoView({block:"nearest"});
+    }
+    function beginCountdown() {
+      if (state.phase !== "reading") return;
+      $("world").classList.remove("reading");
+      caption.setAttribute("aria-busy", "false");
+      lockChoices(false);
+      state.phase = "question";
+      state.lastTick = 4;
+      state.deadline = performance.now() + LIMIT;
+      play([392]);
+      tick();
+      $("choices").scrollIntoView({block:"nearest"});
+    }
+    function paintClock(remaining) {
+      $("timer").textContent = (Math.ceil(remaining / 100) / 10).toFixed(1);
+      $("bar").style.transform = `scaleX(${remaining / LIMIT})`;
+      $("clock").classList.toggle("urgent", remaining <= 3000);
+    }
+    function tick() {
+      if (state.phase !== "question") return;
+      const left = state.deadline - performance.now();
+      if (left <= 0) return answer(null);
+      paintClock(left);
+      if (Math.ceil(left / 1000) < state.lastTick) {
+        state.lastTick = Math.ceil(left / 1000);
+        play([740]);
+      }
+      state.frame = requestAnimationFrame(tick);
+    }
+    function answer(selected) {
+      if (state.phase !== "question") return;
+      const left = Math.max(0, state.deadline - performance.now());
+      if (left === 0) selected = null;
+      state.phase = "advancing";
+      cancelAnimationFrame(state.frame);
+      lockChoices(true);
+      if (selected !== null) $(selected === YES ? "yes" : "no").classList.add("picked");
+      paintClock(left);
+      const q = state.deck[state.index];
+      const success = selected === q.answer;
+      state.elapsed += LIMIT - left;
+      const points = success ? 100 + state.streak * 10 : 0;
+      state.score += points;
+      state.streak = success ? state.streak + 1 : 0;
+      state.longest = Math.max(state.longest, state.streak);
+      if (success) state.correct++;
+      hud();
+      $("world").classList.add(success ? "good" : "bad");
+      const award = $("award");
+      award.classList.toggle("miss", !success);
+      award.textContent = success ? `+${points} 声望` : selected === null ? "超时！" : "答反了！";
+      award.hidden = false;
+      setTimeout(() => {award.hidden = true}, 900);
+      play(success ? [440,554,659] : [196,147,98]);
+      state.advance = setTimeout(next, success ? 1200 : 1350);
+    }
+    function next() {
+      if (state.phase !== "advancing") return;
+      state.index++;
+      if (state.index < state.deck.length) return showQuestion();
+      state.phase = "done";
+      const record = state.score > state.best;
+      if (record) {
+        state.best = state.score;
+        $("best").textContent = state.best;
+        save();
+      }
+      const [rank, remark] = state.correct === 6 ? ["堂口军师", "“以后我说完，你负责翻译。”"]
+        : state.correct >= 4 ? ["金牌小弟", "“不错。下次我尽量少说两个不。”"]
+        : state.correct >= 2 ? ["见习跟班", "“你这耳朵，多少有点选择性。”"]
+        : ["堂口气氛组", "“下次别回话了，你负责鼓掌。”"];
+      $("ending").textContent = record ? "训话结束 · 新纪录" : "训话结束 · 堂口评价";
+      $("rank").textContent = rank;
+      $("remark").textContent = remark;
+      $("total").textContent = state.score;
+      $("correct").textContent = `${state.correct}/6`;
+      $("combo").textContent = state.longest;
+      $("average").textContent = (state.elapsed / state.deck.length / 1000).toFixed(1) + "s";
+      scene("summary");
+      $("world").classList.add(state.correct >= 4 ? "good" : "bad");
+      play([330,392,494,659]);
+    }
+    $("yes").onclick = () => answer(YES);
+    $("no").onclick = () => answer(NO);
+    $("startButton").onclick = $("again").onclick = start;
+    $("home").onclick = () => {state.phase = "home"; scene("intro")};
+    $("sound").onclick = () => {
+      state.muted = !state.muted;
+      if (voiceAudio) voiceAudio.muted = state.muted;
+      else if (state.phase === "reading") readQuestion();
+      if (state.muted && audio) audio.suspend();
+      syncSound();
+      save();
+      play([523,659]);
+    };
+    $("help").onclick = () => {
+      if (state.phase === "question") {
+        state.left = state.deadline - performance.now();
+        if (state.left <= 0) return answer(null);
+        cancelAnimationFrame(state.frame);
+      }
+      if (state.phase === "reading") stopReading();
+      if (state.phase === "advancing") clearTimeout(state.advance);
+      if (!$("game").hidden) {
+        state.resume = state.phase;
+        state.phase = "paused";
+        $("game").style.visibility = "hidden";
+      }
+      $("rules").showModal();
+    };
+    $("rules").onclose = () => {
+      if (state.phase !== "paused") return;
+      $("game").style.visibility = "";
+      state.phase = state.resume;
+      if (state.phase === "reading") return readQuestion();
+      if (state.phase === "advancing") return next();
+      state.deadline = performance.now() + state.left;
+      tick();
+    };
+    $("close").onclick = $("understood").onclick = () => $("rules").close();
+    document.addEventListener("keydown", event => {
+      if ($("rules").open || event.altKey || event.metaKey || event.ctrlKey || event.isComposing) return;
+      const code = event.code;
+      if (!["KeyA","KeyB","ArrowLeft","ArrowRight","Space"].includes(code)) return;
+      // 隐藏面板后，浏览器可能在下一帧才移除按钮焦点，不能再激活旧按钮。
+      if (code === "Space" && event.target.matches("button:focus-visible") &&
+          !event.target.closest("[hidden]")) return;
+      event.preventDefault();
+      if (event.repeat) return;
+      if (code === "Space") {
+        if (["home","done"].includes(state.phase)) start();
+      } else if (state.phase === "question") {
+        if (document.activeElement instanceof HTMLButtonElement) document.activeElement.blur();
+        answer(code === "KeyA" || code === "ArrowLeft" ? YES : NO);
+      }
+    });
+  </script>
+</body>
+</html>
